@@ -1,0 +1,85 @@
+/* contact.module.css */
+
+/* Səhifənin əsas konteyneri */
+.contactContainer {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eefc 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Başlıq */
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 2.5rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Əlaqə məlumatlarının kartı */
+.info {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Hər bir əlaqə sətri */
+.info p {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  font-size: 1.05rem;
+  color: #374151;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #f8fafc;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.info p:hover {
+  background: #eef2ff;
+  transform: translateX(4px);
+}
+
+/* İkonların rəngi və ölçüsü */
+.info p svg {
+  width: 20px;
+  height: 20px;
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+/* Mobil ekranlar */
+@media (max-width: 480px) {
+  .contactContainer {
+    padding: 2rem 1rem;
+  }
+
+  .info {
+    padding: 1.5rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .info p {
+    font-size: 1rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .title {
+    margin-bottom: 2rem;
+  }
+}
