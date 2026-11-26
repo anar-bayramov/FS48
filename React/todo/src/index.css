@@ -1,0 +1,48 @@
+body{
+    display: flex;
+    justify-content: center;
+
+}
+
+.todoContainer{
+    text-align: center;
+    width: 650px;
+    
+}
+
+.title p{
+    text-align: end;
+    margin-right: 20px;
+}
+
+.addContainer input{
+    border-radius: 10px;
+    border: 1px solid rgb(24, 24, 24);
+    width: 250px;
+    padding: 8px;
+    margin-right: 20px;
+}
+
+.addContainer button{
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    background: #052fedfe;
+    color: #fff;
+}
+
+.listContainer li {
+    list-style: none;
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.listContainer button{
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    background: #ed0505fe;
+    color: #fff;
+}
