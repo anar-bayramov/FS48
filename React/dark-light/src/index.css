@@ -7,12 +7,23 @@
   min-height: 500px;
   padding: 24px;
   transition: all .3s ease-in;
+  display: flex;
+  justify-content: center;
 }
 
-.content{
+.content-light,
+.content-dark{
   width: 450px;
   padding: 20px;
+  height: max-content;
+  background-color: #aaa6a6;
+  border-radius: 10px;
+  transition: all .3s ease-in;
+  text-align: center;
+}
 
+.content-dark{
+  background-color: #303030;
 }
 
 .light-mode {
@@ -24,12 +35,21 @@
   background-color: #000000;
   color: #ffffff;
 }
+.title{
+  margin-bottom: 30px;
 
-.btn{
-  margin-top: 20px;
+}
+.btn-dark,
+.btn-light{
+  margin-top: 30px;
   padding: 8px 20px;
   border: none;
   border-radius: 8px;
-  background-color: #b0aeae;
+  background-color: #f9f8fc;
   cursor: pointer;
+}
+
+.btn-light{      
+  background-color: #242222;
+  color: #fff;        
 }
