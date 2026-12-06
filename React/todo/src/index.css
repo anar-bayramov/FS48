@@ -1,48 +1,253 @@
-body{
-    display: flex;
-    justify-content: center;
-
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.todoContainer{
-    text-align: center;
-    width: 650px;
-    
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  color: #1f2937;
 }
 
-.title p{
-    text-align: end;
-    margin-right: 20px;
+/* ===== Main Container ===== */
+.todoContainer {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.addContainer input{
-    border-radius: 10px;
-    border: 1px solid rgb(24, 24, 24);
-    width: 250px;
-    padding: 8px;
-    margin-right: 20px;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.addContainer button{
-    border: none;
-    border-radius: 6px;
-    padding: 8px 20px;
-    background: #052fedfe;
-    color: #fff;
+/* ===== Title Section ===== */
+.title {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-.listContainer li {
-    list-style: none;
-    padding: 5px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.title h1 {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
 }
 
-.listContainer button{
-    border: none;
-    border-radius: 6px;
-    padding: 8px 20px;
-    background: #ed0505fe;
-    color: #fff;
+.title p {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.title p::before {
+  content: "👥 ";
+}
+
+/* ===== Add Container ===== */
+.addContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.addContainer input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #f9fafb;
+  outline: none;
+  transition: all 0.25s ease;
+  color: #1f2937;
+}
+
+.addContainer input::placeholder {
+  color: #9ca3af;
+}
+
+.addContainer input:focus {
+  border-color: #667eea;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.addContainer button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+}
+
+.addContainer button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.55);
+}
+
+.addContainer button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== List Container ===== */
+.listContainer {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.listContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.listContainer::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+.listContainer::-webkit-scrollbar-thumb:hover {
+  background: #a5b4fc;
+}
+
+.listContainer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== List Item ===== */
+.list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #334155;
+  transition: all 0.25s ease;
+  animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.list:hover {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-color: #c7d2fe;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.12);
+}
+
+.list button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.list button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+}
+
+.list button:active {
+  transform: scale(0.98);
+}
+
+/* ===== Empty State ===== */
+.emptyText {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+  font-size: 15px;
+  font-weight: 500;
+  background: #f9fafb;
+  border: 2px dashed #e5e7eb;
+  border-radius: 16px;
+}
+
+.emptyText::before {
+  content: "📋";
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .todoContainer {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .title h1 {
+    font-size: 22px;
+  }
+
+  .addContainer {
+    flex-direction: column;
+  }
+
+  .addContainer button {
+    width: 100%;
+  }
 }

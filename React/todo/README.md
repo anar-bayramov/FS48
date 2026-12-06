@@ -1,16 +1,48 @@
-# React + Vite
+# 📋 Tələbə Siyahısı (Student List)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React ilə hazırlanmış sadə, sürətli və funksional tələbə idarəetmə tətbiqi. İstifadəçi tələbə əlavə edə, siyahıdan silə və ümumi tələbə sayını real vaxtda izləyə bilər.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Xüsusiyyətlər
 
-## React Compiler
+- ➕ **Tələbə əlavə etmə** — input sahəsinə ad yazaraq siyahıya əlavə et
+- 🗑️ **Tələbə silmə** — hər tələbənin yanındakı "Sil" düyməsi ilə
+- 🔢 **Dinamik say göstəricisi** — ümumi tələbə sayı avtomatik yenilənir
+- 🚫 **Boş girişin bloklanması** — boş və ya yalnız boşluqdan ibarət ad əlavə edilə bilməz
+- 📭 **Boş siyahı vəziyyəti** — siyahı boş olduqda "Siyahı boşdur" mesajı göstərilir
+- ⚡ **Real vaxt reaksiya** — bütün əməliyyatlar dərhal UI-da əks olunur
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Texnologiyalar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Texnologiya | İstifadə məqsədi |
+|-------------|------------------|
+| **React** | UI kitabxanası |
+| **JavaScript (ES6+)** | Proqramlaşdırma dili |
+| **React Hooks (`useState`)** | State idarəetməsi |
+| **CSS** | Stilləndirmə |
+
+---
+
+## 🚀 Quraşdırma və İşə Salma
+
+### Tələblər
+- Node.js (v14 və ya daha yenisi)
+- npm və ya yarn
+
+### Addımlar
+
+```bash
+# 1. Repozitoriyanı klonla
+git clone <repo-url>
+
+# 2. Layihə qovluğuna keç
+cd telebe-siyahisi
+
+# 3. Asılılıqları quraşdır
+npm install
+
+# 4. Layihəni işə sal
+npm start
