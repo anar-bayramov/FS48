@@ -1,74 +1,86 @@
 import { useState, useEffect } from "react";
-function App() {
+import "./App.css";
+
+export default function App() {
   const [loading, setLoading] = useState(true);
   const [zarafat, setZarafat] = useState(null);
+  const [error, setError] = useState(false);
   const [yenile, setYenile] = useState(0);
+
   useEffect(() => {
-    fetch("https://official-joke-api.appspot.com/random_joke")
-      .then((response) => response.json())
+    let ignore = false;
+
+    fetch("https://v2.jokeapi.dev/joke/Any?safe-mode")
+      .then((res) => res.json())
       .then((data) => {
-        setZarafat(data);
+        if (ignore) return;
+        if (data.error) {
+          setError(true);
+        } else {
+          setZarafat(data);
+        }
         setLoading(false);
       })
-      .catch((error) => {
-        console.log(error);      
+      .catch(() => {
+        if (ignore) return;
+        setError(true);
+        setLoading(false);
       });
+
+    return () => {
+      ignore = true;
+    };
   }, [yenile]);
 
   const restart = () => {
     setLoading(true);
-    setYenile(yenile + 1);
+    setError(false);
+    setYenile((p) => p + 1);
   };
 
   return (
-    <div
-      style={{
-        maxWidth: "420px",
-        margin: "60px auto",
-        background: "#f8fafc",
-        border: "2px solid #e2e8f0",
-        borderRadius: "16px",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-        fontFamily: "Arial, sans-serif",
-        textAlign: "center",
-      }}
-    >
-      <h3>Zarafat yarat</h3>
+    <main className="wrap">
+      <section className="card">
+        <header className="card__head">
+          <span className="card__badge">😂 Random Joke</span>
+          <h1 className="card__title">Zarafat Yarat</h1>
+          <p className="card__sub">Hər düyməyə toxunduqda yeni bir zarafat</p>
+        </header>
 
-      {loading ? (
-        <p>Zarafat yoldadir, yuklenir...</p>
-      ) : (
-        <div
-          style={{
-            background: "#fff",
-            padding: "20px",
-            borderRadiusTop: "10px",
-            fontSize: "16px",
-            fontWeight: "bold",
-            color: "#0f172a",
-          }}
-        >
-          <h3>Sual : {zarafat?.setup}</h3>
-          <p style={{ color: "#2a2a" }}>Cavab : {zarafat?.punchline}</p>
+        <div className="card__body">
+          {loading && (
+            <div className="state state--loading">
+              <span className="spinner" />
+              <p>Zarafat yüklənir...</p>
+            </div>
+          )}
+
+          {!loading && error && (
+            <div className="state state--error">
+              <p>😢 Zarafat tapılmadı. Yenidən cəhd et.</p>
+            </div>
+          )}
+
+          {!loading && !error && zarafat && (
+            <article key={yenile} className="joke">
+              {zarafat.type === "single" ? (
+                <p className="joke__single">{zarafat.joke}</p>
+              ) : (
+                <>
+                  <p className="joke__setup">{zarafat.setup}</p>
+                  <p className="joke__punch">{zarafat.delivery}</p>
+                </>
+              )}
+            </article>
+          )}
         </div>
-      )}
-      <div>
-        <button
-          style={{
-            background: "#2563eb",
-            color: "#fff",
-            padding: "12px 20px",
-            borderRadius: "8px",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-          onClick={restart}
-        >
-          Basqa zarafat
-        </button>
-      </div>
-    </div>
+
+        <footer className="card__foot">
+          <button className="btn" onClick={restart} disabled={loading}>
+            {loading ? "Yüklənir..." : "🎲 Başqa zarafat"}
+          </button>
+        </footer>
+      </section>
+    </main>
   );
 }
-
-export default App;
